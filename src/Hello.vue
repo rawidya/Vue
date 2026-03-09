@@ -16,21 +16,56 @@ onMounted(() => {
 export default{
     data(){
     return{
+        produk:{
         namaProduk:'honkai pass',
         hargaProduk:'Rp.180.000',
-        linkBeli:'https://amazon.com//honkaipass honkai pass',
         gambarProduk:'https://i.pinimg.com/originals/95/57/1e/95571e41fec43a5abff02d09d6dc03a0.gif',
+        linkBeli:'https://amazon.com//honkaipass honkai pass',
+        stock:5,
+        }
+        
     }
 }
 }
 
 </script>
 <template>
-    <h1>{{ namaProduk }}</h1>
-    <p>harga:{{ hargaProduk }}</p>
-    <a v-bind:href="linkBeli">Beli Product</a>
-    <img v-bind:src="gambarProduk" width=300>
+    <div class="card">
+        <h1>{{ produk.namaProduk }}</h1>
+        <img v-bind:src="produk.gambarProduk" width=300>
+    <p>harga:{{ produk.hargaProduk }}</p>
+    <p v-bind:class="produk.stock> 0 ? 'tersedia':'habis' ">
+        {{produk.stock> 0 ? 'stock Tersedia' : 'stock habis' }}
+    </p>
+    <a v-bind:href="produk.linkBeli" :style="{
+        backgroundColor: produk.stock > 0 ? 'green' : 'red',
+        color:'white',
+        padding:'10px',
+        textDecoration:'none',
+    }">Beli Product</a>
+    </div>
 </template>
 
-<style>
+<style scoped>
+    .card{
+        width: 300px;
+        border: 1px black solid;
+        padding: 13px;
+        border-radius:10px;
+        background-color: gray ;
+        
+    }
+    h1{
+        color:black;
+    }
+    p{
+        color:black;
+    }
+    .tersedia{
+        color: green;
+    }
+
+    .habis{
+        color:red;
+    }
 </style>
